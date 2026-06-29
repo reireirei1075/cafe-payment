@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sad Cowboy Café - U.S. Dollar Payment Practice</title>
+<style>
+:root{--navy:#17365d;--blue:#2e668e;--brown:#8b5a34;--cream:#fffaf0;--line:#d9cbb7;--green:#237341;--red:#a01818}
+*{box-sizing:border-box} body{margin:0;font-family:Georgia,'Times New Roman',serif;background:#f5efe4;color:#1d1b18}.top{background:linear-gradient(90deg,#3b2818,#6e4a2c);color:white;padding:14px 24px;display:flex;justify-content:space-between;gap:16px;align-items:center}.brand{font-size:34px;font-weight:bold}.sub{font-size:17px;opacity:.95}.wrap{display:grid;grid-template-columns:360px minmax(440px,1fr) 520px;gap:14px;padding:14px;max-width:1540px;margin:auto}.card{background:var(--cream);border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 8px #0001;overflow:hidden}.head{background:var(--navy);color:white;text-align:center;padding:9px 12px;font-weight:bold;letter-spacing:.04em}.section-title{padding:6px 10px;color:white;text-align:center;font-weight:bold}.coffee{background:var(--blue)}.pastry{background:#c86b2b}.bite{background:#648b50}.dessert{background:#d39a32}.menu-row{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;border-bottom:1px solid #e4d8c7;padding:7px 10px;font-size:16px}.menu-row button,.sizeBtn,.money{cursor:pointer}.add{font-size:18px;border:1px solid #888;background:#fff;border-radius:5px;width:28px;height:28px}.drink{border-bottom:1px solid #e4d8c7;padding:8px 10px}.drink-name{font-size:16px;margin-bottom:6px}.sizes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sizeBtn{border:1px solid #8aa7c0;background:#f8fbff;border-radius:6px;padding:7px 4px;font-weight:bold}.sizeBtn:hover,.add:hover,.money:hover{filter:brightness(.96);transform:translateY(-1px)}.sizeBtn[disabled]{opacity:.35;cursor:not-allowed;text-decoration:line-through;background:#eee}.center{display:flex;flex-direction:column;gap:14px}.orderBox{min-height:230px;padding:12px}.order-table{width:100%;border-collapse:collapse;font-family:Arial,sans-serif}.order-table th,.order-table td{border-bottom:1px solid #e7dac9;padding:7px;text-align:left}.remove{border:none;background:#fff0f0;color:#a01818;border-radius:4px;padding:3px 7px;cursor:pointer}.totals{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;border-top:1px solid var(--line)}.totals div{padding:12px;border-left:1px solid var(--line)}.totals div:first-child{border-left:0}.label{font-size:14px;font-weight:bold;color:#17365d}.amount{font-size:34px;margin-top:4px}.paid{color:var(--green)}.change{color:var(--red)}.payArea{padding:14px}.paymentStrip{border:2px dashed #2e668e;border-radius:10px;min-height:76px;display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:8px;background:white}.pill{display:inline-flex;align-items:center;gap:5px;border:1px solid #d3c1a6;border-radius:8px;background:#fff6df;padding:5px 8px;font-family:Arial,sans-serif}.controls{display:flex;gap:12px;margin-top:12px}.btn{border:0;border-radius:8px;padding:12px 18px;font-weight:bold;color:white;cursor:pointer}.clear{background:#777}.reset{background:#844}.check{background:var(--green);flex:1}.msg{padding:10px;margin-top:10px;border-radius:8px;background:#fff3c4;text-align:center;font-size:18px}.right{display:flex;flex-direction:column;gap:14px}.moneyGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:12px}.money{border:1px solid #cab99e;border-radius:10px;background:white;padding:8px;text-align:center;font-family:Arial,sans-serif;font-weight:bold}.money img{max-width:100%;height:92px;object-fit:cover;border-radius:4px;display:block;margin:auto;background:#eee}.bill img{width:190px}.coinGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px}.coin img{width:82px;height:82px;border-radius:50%;object-fit:cover}.source{font-size:12px;line-height:1.45;padding:10px 14px;color:#555}.source a{color:#17365d}.script{padding:12px;font-size:16px}.script code{background:#fff;border:1px solid #ddd;padding:2px 5px;border-radius:4px}.mobileNotice{display:none}@media(max-width:1100px){.wrap{grid-template-columns:1fr}.right{order:3}.mobileNotice{display:block;background:#fff3c4;padding:8px 12px;text-align:center}.brand{font-size:28px}.top{display:block}.money img{height:80px}}
+</style>
+</head>
+<body>
+<div class="top"><div><div class="brand">Sad Cowboy Café</div><div class="sub">Order, choose U.S. bills and coins, and pay in dollars.</div></div><button class="btn reset" onclick="startOver()">Start Over</button></div>
+<div class="mobileNotice">Small screens also work, but a Chromebook/PC is easier for classroom use.</div>
+<div class="wrap">
+<aside class="card"><div class="head">MENU</div><div class="section-title coffee">COFFEE (Hot / Iced)</div><div id="drinks"></div><div class="section-title pastry">PASTRIES</div><div id="pastries"></div><div class="section-title bite">LIGHT BITES</div><div id="bites"></div><div class="section-title dessert">DESSERTS</div><div id="desserts"></div></aside>
+<main class="center"><section class="card"><div class="head">YOUR ORDER <span style="font-size:13px;font-weight:normal">(click × to remove)</span></div><div class="orderBox" id="orderBox"></div><div class="totals"><div><div class="label">TOTAL</div><div class="amount" id="total">$0.00</div></div><div><div class="label">PAID</div><div class="amount paid" id="paid">$0.00</div></div><div><div class="label">CHANGE</div><div class="amount change" id="change">$0.00</div></div></div></section>
+<section class="card"><div class="head">PAY WITH CASH</div><div class="payArea"><p style="text-align:center;margin-top:0">Click bills and coins. Your selected money appears below.</p><div class="paymentStrip" id="paymentStrip"></div><div class="controls"><button class="btn clear" onclick="clearPayment()">Clear Payment</button><button class="btn check" onclick="checkPayment()">Check Payment</button></div><div class="msg" id="msg">Choose menu items first.</div></div></section>
+<section class="card script"><b>Useful lines:</b><br><code>That will be $____.</code> <code>Here is $____.</code> <code>Your change is $____.</code> <code>Have a nice day!</code></section></main>
+<aside class="right"><section class="card"><div class="head">U.S. PAPER MONEY</div><div class="moneyGrid" id="bills"></div></section><section class="card"><div class="head">U.S. COINS</div><div class="coinGrid" id="coins"></div></section><section class="card source"><b>Image sources:</b> U.S. Currency Education Program denomination thumbnails and U.S. Mint circulating coin image library. These are shown for educational recognition; the site does not collect student data.</section></aside>
+</div>
+<script>
+const drinkData=[
+{name:'Drip Coffee',sizes:{S:3.75,M:4.25,L:4.75}},
+{name:'Espresso',sizes:{S:3.75}},
+{name:'Americano',sizes:{S:3.75,M:4.25,L:4.75}},
+{name:'Latte',sizes:{S:4.75,M:5.25,L:5.75}},
+{name:'Cappuccino',sizes:{S:4.50,M:5.00,L:5.50}}
+];
+const pastries=[['Butter Croissant',4.50],['Blueberry Muffin',4.50],['Banana Bread',3.50],['Apple Scone',4.50],['Sesame Bagel',3.50]];
+const bites=[['Sandwich',5.00],['Panini',8.00],['Salad',7.50],['Chicken Wrap',7.50],['Vegan Wrap',7.00]];
+const desserts=[['Cheesecake',4.50],['Brownie',3.75],['Tiramisu',4.75],['Macaron',5.25],['Cinnamon Roll',5.50]];
+const billImgs={
+100:'https://www.uscurrency.gov/sites/default/files/downloadable-materials/thumbnails/usc-downloads-100-2013-present-features-thumbnail_0.png',
+50:'https://www.uscurrency.gov/sites/default/files/downloadable-materials/thumbnails/usc-downloads-50-2004-present-features-thumbnail_0.png',
+20:'https://www.uscurrency.gov/sites/default/files/downloadable-materials/thumbnails/usc-downloads-20-2003-present-features-thumbnail_0.png',
+10:'https://www.uscurrency.gov/sites/default/files/downloadable-materials/thumbnails/usc-downloads-10-2006-present-features-thumbnail_0.png',
+5:'https://www.uscurrency.gov/sites/default/files/downloadable-materials/thumbnails/usc-downloads-5-2008-present-features-thumbnail.png',
+1:'https://www.uscurrency.gov/sites/default/files/downloadable-materials/thumbnails/usc-downloads-1-1963-present-features-thumbnail_0.png'
+};
+const coinImgs={
+0.25:'https://www.usmint.gov/content/dam/usmint/coins/american-women-quarters/2025-american-women-quarters-coin-uncirculated-obverse-denver.jpg',
+0.10:'https://www.usmint.gov/content/dam/usmint/coins/circulating-coins/2025-roosevelt-dime-uncirculated-obverse-denver.jpg',
+0.05:'https://www.usmint.gov/content/dam/usmint/coins/circulating-coins/2025-jefferson-nickel-uncirculated-obverse-denver.jpg',
+0.01:'https://www.usmint.gov/content/dam/usmint/coins/circulating-coins/2025-lincoln-penny-uncirculated-obverse-denver.jpg'
+};
+let order=[], payment=[];
+function money(n){return '$'+(n/100).toFixed(2)}
+function cents(x){return Math.round(x*100)}
+function addItem(name,price,opt=''){order.push({name,price:cents(price),opt}); render();}
+function removeItem(i){order.splice(i,1);render();}
+function totalC(){return order.reduce((a,b)=>a+b.price,0)}
+function paidC(){return payment.reduce((a,b)=>a+b.value,0)}
+function render(){renderOrder(); document.getElementById('total').textContent=money(totalC()); document.getElementById('paid').textContent=money(paidC()); document.getElementById('change').textContent=money(Math.max(0,paidC()-totalC())); renderPay();}
+function renderOrder(){const box=document.getElementById('orderBox'); if(order.length===0){box.innerHTML='<p style="text-align:center;margin:70px 0;font-size:20px">No items selected.<br>Please choose from the menu.</p>';return;} let html='<table class="order-table"><tr><th>Item</th><th>Size / Option</th><th>Price</th><th></th></tr>';order.forEach((it,i)=>{html+=`<tr><td>${it.name}</td><td>${it.opt}</td><td>${money(it.price)}</td><td><button class="remove" onclick="removeItem(${i})">×</button></td></tr>`}); html+='</table>';box.innerHTML=html;}
+function renderPay(){const strip=document.getElementById('paymentStrip'); if(payment.length===0){strip.innerHTML='<span style="color:#777">No money selected.</span>';return;} strip.innerHTML=payment.map((p,i)=>`<span class="pill">${p.label} <button class="remove" onclick="payment.splice(${i},1);render()">×</button></span>`).join('');}
+function checkPayment(){const t=totalC(),p=paidC(),msg=document.getElementById('msg'); if(t===0){msg.textContent='Choose menu items first.';return;} if(p<t){msg.textContent=`Not enough. You need ${money(t-p)} more.`;return;} if(p===t){msg.textContent='Exactly right!';return;} msg.textContent=`Good. Change: ${money(p-t)}.`;}
+function clearPayment(){payment=[];render();document.getElementById('msg').textContent='Payment cleared.'}
+function startOver(){order=[];payment=[];render();document.getElementById('msg').textContent='Choose menu items first.'}
+function initMenu(){const d=document.getElementById('drinks'); drinkData.forEach(dr=>{let row=document.createElement('div');row.className='drink';row.innerHTML=`<div class="drink-name">${dr.name}</div><div class="sizes">${['S','M','L'].map(s=>dr.sizes[s]?`<button class="sizeBtn" onclick="addItem('${dr.name}',${dr.sizes[s]},'${s}')">${s}<br>$${dr.sizes[s].toFixed(2)}</button>`:`<button class="sizeBtn" disabled>${s}<br>—</button>`).join('')}</div>`;d.appendChild(row);}); const make=(id,arr)=>{const el=document.getElementById(id);arr.forEach(([n,p])=>{let r=document.createElement('div');r.className='menu-row';r.innerHTML=`<span>${n}</span><span>$${p.toFixed(2)} <button class="add" onclick="addItem('${n}',${p})">＋</button></span>`;el.appendChild(r);});}; make('pastries',pastries);make('bites',bites);make('desserts',desserts);}
+function initMoney(){const bills=[100,50,20,10,5,1];document.getElementById('bills').innerHTML=bills.map(v=>`<button class="money bill" onclick="payment.push({value:${v*100},label:'$${v} bill'});render()"><img alt="$${v} bill" src="${billImgs[v]}"><div>$${v}</div></button>`).join(''); const coins=[[.25,'Quarter','25¢'],[.10,'Dime','10¢'],[.05,'Nickel','5¢'],[.01,'Penny','1¢']];document.getElementById('coins').innerHTML=coins.map(([v,n,l])=>`<button class="money coin" onclick="payment.push({value:${Math.round(v*100)},label:'${n} (${l})'});render()"><img alt="${n}" src="${coinImgs[v]}"><div>${n}<br>${l}</div></button>`).join('');}
+initMenu();initMoney();render();
+</script>
+</body></html>
